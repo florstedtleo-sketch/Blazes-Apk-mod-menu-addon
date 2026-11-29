@@ -1194,7 +1194,7 @@ static float RowY(int r) { return 0.13f - r * 0.04f; }
 static Ref g_menu, g_board, g_bg, g_outline, g_pointer, g_title, g_titleBar;
 static Ref g_rowCube[kMaxRows], g_rowLabel[kMaxRows], g_rowText[kMaxRows], g_knob[kMaxRows];
 static Ref g_menuCanvas[2];
-static Ref g_bgX[5], g_outX[5], g_prevLbl, g_nextLbl, g_verGo;   // extra parts of the rounded board, page button labels, version text
+static Ref g_bgX[5], g_outX[5], g_prevLbl, g_nextLbl, g_verGo, g_prevTxt, g_nextTxt;   // extra parts of the rounded board, page button labels, version text
 static float g_boardH = kBoardH, g_boardCy = 0;                   // the board grows downward in the Long Menu
 static Ref g_prev, g_next, g_notifyGo, g_notifyBar, g_notifyText, g_tipText, g_leftPlatform, g_rightPlatform;
 static double g_openTime = 0, g_flashUntil = 0;
@@ -1409,10 +1409,10 @@ static void BuildMenu() {
         Label(ct, "Leo's Menu", Vector3(0, kTitleY, 0), kBtnW, 0.045f, 32, &g_title);
         g_rowsBuilt = 0;
         BuildRows(0, kRows);
-        g_prevLbl.set(Label(ct, "<", Vector3(-kSideX, 0, -0.0005f), kSideW, 0.05f, 34, nullptr));
-        g_nextLbl.set(Label(ct, ">", Vector3(kSideX, 0, -0.0005f), kSideW, 0.05f, 34, nullptr));
-        SetText(g_prevLbl, PageMode() == 3 ? "<-" : "<");
-        SetText(g_nextLbl, PageMode() == 3 ? "->" : ">");
+        g_prevLbl.set(Label(ct, "<", Vector3(-kSideX, 0, -0.0005f), kSideW, 0.05f, 34, &g_prevTxt));
+        g_nextLbl.set(Label(ct, ">", Vector3(kSideX, 0, -0.0005f), kSideW, 0.05f, 34, &g_nextTxt));
+        SetText(g_prevTxt, PageMode() == 3 ? "<-" : "<");
+        SetText(g_nextTxt, PageMode() == 3 ? "->" : ">");
         Label(ct, "", Vector3(0, -kBoardH / 2 - 0.02f, 0), kBoardW + 0.1f, 0.03f, 15, &g_tipText);
         char ver[64];
         snprintf(ver, sizeof ver, "Leo's Menu %s - build %s", kVersion, ym::api()->gameVersion);
@@ -5665,7 +5665,7 @@ static void OnRoomChange() {
     for (auto &r : g_bgX) r.clear();
     for (auto &r : g_outX) r.clear();
     g_rowsBuilt = 0;
-    for (Ref *r : {&g_prevLbl, &g_nextLbl, &g_verGo, &g_menuCanvas[0], &g_menuCanvas[1]}) r->clear();
+    for (Ref *r : {&g_prevLbl, &g_nextLbl, &g_prevTxt, &g_nextTxt, &g_verGo, &g_menuCanvas[0], &g_menuCanvas[1]}) r->clear();
     g_lastTrans = false;
     for (Ref *r : {&g_board, &g_bg, &g_outline, &g_title, &g_titleBar, &g_prev, &g_next, &g_notifyText, &g_tipText}) r->clear();
     for (Ref *r : {&g_menu, &g_pointer, &g_notifyGo, &g_notifyBar, &g_leftPlatform, &g_rightPlatform, &g_gunBall, &g_gunLineGo,
@@ -6813,7 +6813,7 @@ static void MenuRebuild() {
     for (auto &r : g_bgX) r.clear();
     for (auto &r : g_outX) r.clear();
     g_rowsBuilt = 0;
-    for (Ref *r : {&g_prevLbl, &g_nextLbl, &g_verGo, &g_menuCanvas[0], &g_menuCanvas[1]}) r->clear();
+    for (Ref *r : {&g_prevLbl, &g_nextLbl, &g_prevTxt, &g_nextTxt, &g_verGo, &g_menuCanvas[0], &g_menuCanvas[1]}) r->clear();
     g_lastTrans = false;
     for (int m = 0; m < 4; m++) { g_keyCube[m].clear(); g_keyLbl[m].clear(); }
     for (auto &r : g_srchParts) r.clear();
